@@ -1,0 +1,260 @@
+// All missions, facts and story. A mission is a list of stages: [mini-game, settings].
+// Questions: [question, right answer, wrong answers..., explanation]
+const Q = {
+  ai: [
+    ['What is artificial intelligence?', 'Computer programs that do tasks we usually link with thinking', 'Any machine that runs on electricity', 'A robot with feelings', 'AI is software. It can be inside a robot, a phone or a website.'],
+    ['Which of these most likely uses AI?', 'A phone that unlocks when it sees your face', 'A wooden pencil', 'A light switch', 'Face unlock compares a new picture with patterns it learned before.'],
+    ['How do many AI systems get better at a task?', 'By finding patterns in lots of examples', 'By sleeping at night', 'By being painted a new colour', 'Learning from examples is called machine learning.'],
+    ['Does every robot use AI?', 'No, some just follow fixed steps', 'Yes, always', 'Only the metal ones', 'A simple factory arm can repeat the same moves with no AI at all.'],
+    ['What do we call the examples an AI learns from?', 'Training data', 'Fuel', 'Passwords', 'Good training data is one of the most important parts of an AI.'],
+    ['A chatbot writes a poem. What is it doing?', 'Predicting words that fit well together', 'Remembering its childhood', 'Asking a hidden human', 'Chatbots build text piece by piece from patterns they learned.'],
+    ['Who is responsible for how an AI is used?', 'The people who build it and use it', 'Nobody', 'The AI itself', 'AI is a tool. People choose what it does.'],
+    ['A music app suggests a song. What did it probably use?', 'What you and other listeners played before', 'A magic guess', 'The weather on Mars', 'Recommendations come from patterns in what people listen to.'],
+  ],
+  aifact: [
+    ['A chatbot gives you a surprising fact. What should you do?', 'Check it in another trusted source', 'Believe it straight away', 'Share it with everyone first', 'AI can sound sure and still be wrong.'],
+    ['An AI invents a book that does not exist. What is that called?', 'A hallucination', 'A holiday', 'A download', 'AI can produce answers that look real but are made up.'],
+    ['Can a photo of an event be made by AI?', 'Yes, so check where it came from', 'No, photos are always real', 'Only black and white ones', 'Look for the source, and see if trusted news shows it too.'],
+    ['An AI says 7 x 8 = 54. What happened?', 'It made a mistake, because 7 x 8 = 56', 'Maths has changed', 'AI can never be wrong', 'Always check work that matters.'],
+    ['What should you never tell a chatbot?', 'Your password or home address', 'Your favourite colour', 'A maths question', 'Keep private information private, online and offline.'],
+    ['Which source is best for checking an animal fact?', 'A museum, zoo or encyclopedia', 'A random comment', 'A cartoon', 'Trusted sources have experts who check facts.'],
+    ['Why might an AI not know about something that happened today?', 'It learned from older data', 'It is being shy', 'Its screen is too small', 'Unless it can look things up, an AI only knows its training data.'],
+    ['Two AI tools give different answers. What does that tell you?', 'At least one may be wrong, so check', 'Both must be right', 'You should pick the longer one', 'Comparing answers is a good way to spot mistakes.'],
+  ],
+  aidata: [
+    ['An AI learned about dogs only from photos of big dogs. What may it get wrong?', 'Small dogs', 'Big dogs', 'Nothing', 'If a group is missing from the data, the AI does badly on it.'],
+    ['What is bias in training data?', 'When some things are shown too much or too little', 'When a file is large', 'When the data is blue', 'Unbalanced data can make unfair results.'],
+    ['How do we test an AI fairly?', 'With new examples it has never seen', 'With the same examples it learned from', 'By asking it if it is good', 'New examples show if it really learned the pattern.'],
+    ['Some training photos have the wrong label. What happens?', 'The AI learns the wrong thing', 'The AI fixes them by magic', 'Nothing at all', 'Wrong labels teach wrong patterns.'],
+    ['Every cat photo in the data was taken on a red sofa. What might the AI learn by mistake?', 'That red sofas mean cat', 'How to purr', 'That dogs are cats', 'AI can pick up a shortcut in place of the real pattern.'],
+    ['Which data set is best for teaching an AI to know apples?', 'Apples of many colours, sizes and places', 'One apple photographed 1,000 times', 'Only green apples', 'Variety helps the AI cope with the real world.'],
+  ],
+  science: [
+    ['What gas do plants take in to make food?', 'Carbon dioxide', 'Helium', 'Oxygen', 'Plants use sunlight, water and carbon dioxide. This is photosynthesis.'],
+    ['What pulls a dropped ball to the ground?', 'Gravity', 'Magnetism', 'Friction', 'Gravity pulls objects with mass towards each other.'],
+    ['Which travels faster?', 'Light', 'Sound', 'They are the same', 'That is why you see lightning before you hear thunder.'],
+    ['What is the hardest natural material here?', 'Diamond', 'Gold', 'Chalk', 'Diamond is made of tightly bonded carbon atoms.'],
+    ['Which organ pumps blood around your body?', 'The heart', 'The liver', 'The lungs', 'Your heart beats around 100,000 times a day.'],
+    ['What is H2O?', 'Water', 'Salt', 'Air', 'Each water molecule has two hydrogen atoms and one oxygen atom.'],
+    ['At sea level, pure water boils at about what temperature?', '100 °C', '50 °C', '200 °C', 'Higher up, the air pressure is lower, so water boils at a lower temperature.'],
+    ['What do we call an animal that eats only plants?', 'A herbivore', 'A carnivore', 'An omnivore', 'Omnivores eat both plants and animals.'],
+  ],
+  world: [
+    ['Which is the largest ocean?', 'Pacific Ocean', 'Atlantic Ocean', 'Arctic Ocean', 'The Pacific is bigger than all the land on Earth put together.'],
+    ['On which continent is Egypt?', 'Africa', 'Europe', 'South America', 'A small part of Egypt, the Sinai Peninsula, is in Asia.'],
+    ['Which is the highest mountain above sea level?', 'Mount Everest', 'Kilimanjaro', 'Mont Blanc', 'Everest is about 8,849 metres high.'],
+    ['Which continent has no permanent population?', 'Antarctica', 'Australia', 'Asia', 'Scientists visit and work there, but nobody lives there for good.'],
+    ['Which is the largest hot desert?', 'The Sahara', 'The Gobi', 'The Mojave', 'The Sahara covers much of North Africa.'],
+    ['What is the imaginary line around the middle of the Earth?', 'The equator', 'The tropic', 'The horizon', 'Places near the equator are warm all year.'],
+    ['Which country has the city of Istanbul?', 'Türkiye', 'Greece', 'Italy', 'Istanbul sits on two continents, Europe and Asia.'],
+  ],
+  space: [
+    ['Which planet is the largest in our solar system?', 'Jupiter', 'Saturn', 'Earth', 'More than 1,000 Earths would fit inside Jupiter.'],
+    ['What is the Sun?', 'A star', 'A planet', 'A moon', 'It is the closest star to Earth.'],
+    ['How long does Earth take to go around the Sun?', 'About 365 days', 'About 24 hours', 'About 30 days', 'One trip around the Sun is one year.'],
+    ['Who was the first person to walk on the Moon?', 'Neil Armstrong', 'Yuri Gagarin', 'Valentina Tereshkova', 'Armstrong stepped onto the Moon in July 1969.'],
+    ['Why does the Moon shine?', 'It reflects light from the Sun', 'It is on fire', 'It is full of lamps', 'The Moon makes no light of its own.'],
+    ['Which is the hottest planet?', 'Venus', 'Mercury', 'Mars', 'Its thick carbon dioxide air traps heat, so Venus is hotter than Mercury.'],
+    ['What is our galaxy called?', 'The Milky Way', 'Andromeda', 'The Big Dipper', 'It holds at least 100 billion stars.'],
+  ],
+  invent: [
+    ['What did the printing press make easier?', 'Making many copies of books', 'Flying', 'Cooking', 'Books became cheaper, so ideas spread faster.'],
+    ['Who invented the World Wide Web?', 'Tim Berners-Lee', 'Albert Einstein', 'Marie Curie', 'He proposed it in 1989 while working at CERN.'],
+    ['What did the Wright brothers do in 1903?', 'Fly a powered aeroplane', 'Build the first car', 'Invent the telephone', 'The first flight lasted about 12 seconds.'],
+    ['Alexander Fleming noticed mould killing bacteria. What came from it?', 'Penicillin', 'Chocolate', 'Glass', 'Penicillin became the first widely used antibiotic.'],
+    ['Ada Lovelace is famous for which early work?', 'Writing about programs for a computing machine', 'Discovering America', 'Painting ceilings', 'She published what many call the first computer program in 1843.'],
+    ['What does a compass needle point towards?', 'Magnetic north', 'The Sun', 'The nearest city', 'Earth acts like a giant magnet.'],
+  ],
+  animal: [
+    ['Which is the largest animal ever known?', 'The blue whale', 'The elephant', 'The great white shark', 'A blue whale can be around 30 metres long.'],
+    ['How many legs does a spider have?', '8', '6', '10', 'Insects have 6 legs, so spiders are not insects.'],
+    ['Which bird cannot fly?', 'Penguin', 'Eagle', 'Swallow', 'Penguins use their wings to swim.'],
+    ['How do bats find their way in the dark?', 'They listen for echoes', 'They carry torches', 'They follow the Moon', 'This is called echolocation. Dolphins use it too.'],
+    ['Which of these is a mammal?', 'Dolphin', 'Shark', 'Salmon', 'Dolphins breathe air and feed milk to their young.'],
+    ['How many hearts does an octopus have?', '3', '1', '8', 'Two pump blood to the gills and one to the rest of the body.'],
+    ['What does a caterpillar turn into?', 'A butterfly or moth', 'A beetle', 'A worm', 'The change is called metamorphosis.'],
+  ],
+  nature: [
+    ['What do bees carry between flowers?', 'Pollen', 'Water', 'Seeds', 'Moving pollen helps plants make seeds and fruit.'],
+    ['How can you estimate the age of a cut tree?', 'Count its rings', 'Weigh its leaves', 'Smell it', 'Most trees add about one ring each year.'],
+    ['What causes the seasons?', 'The tilt of the Earth', 'The Moon moving away', 'The Sun getting smaller', 'Your half of Earth leans towards the Sun in summer.'],
+    ['What are clouds made of?', 'Tiny water drops or ice', 'Smoke', 'Cotton', 'When the drops grow heavy, they fall as rain.'],
+    ['Which came first?', 'Dinosaurs', 'Humans', 'They lived together', 'Large dinosaurs died out about 66 million years ago, long before people.'],
+    ['What is melted rock called when it flows out of a volcano?', 'Lava', 'Magma', 'Granite', 'Underground it is called magma.'],
+  ],
+  code: [
+    ['What is an algorithm?', 'A set of steps to do a task', 'A type of computer screen', 'A robot dance', 'A recipe is an algorithm too.'],
+    ['What is a bug in a program?', 'A mistake that makes it go wrong', 'An insect that types', 'A fast computer', 'Finding and fixing bugs is called debugging.'],
+    ['Why do programmers use loops?', 'To repeat steps without writing them again', 'To make text round', 'To turn off the computer', 'Shorter code is easier to read and to fix.'],
+    ['IF it rains THEN take an umbrella. It is sunny. What happens?', 'You do not take the umbrella', 'You take the umbrella', 'It starts raining', 'The THEN part only runs when the IF part is true.'],
+    ['What is a variable?', 'A named box that stores a value', 'A broken key', 'A type of loop', 'For example, score = 10 stores 10 in score.'],
+    ['score = 5, then score = score + 2. What is score?', '7', '5', '52', 'The old value 5 is used, then the new value 7 is stored.'],
+    ['Repeat 3 times: say "hi" twice. How many "hi"?', '6', '5', '3', '3 times 2 is 6.'],
+    ['Which numbers do computers use deep inside?', '0 and 1', '1 to 10', 'Only even numbers', 'This is called binary.'],
+  ],
+};
+
+// Robot levels. S start (facing right), G flag, * gem, # wall. `sol` proves it can be solved.
+const lv = (grid, max, sol, x = {}) => ({ grid, max, sol: sol.split(' '), ...x });
+const SPIRAL = ['S....', '####.', '..G#.', '.###.', '.....'], SPIRAL2 = ['.....', '.###.', '..G#.', '####.', 'S....'];
+const STAIR = ['S.###', '#..##', '##..#', '###.G'], STAIR2 = ['###.G', '##..#', '#..##', 'S.###'], RING = ['S..*', '.##.', '.##.', 'G..*'];
+const R = {
+  walk: lv(['S..G'], 5, 'F F F'),
+  corner: lv(['S..', '##.', '##G'], 7, 'F F R F F'),
+  up: lv(['..G', '.##', 'S..'], 8, 'L F F R F F'),
+  gem: lv(['S.*', '##.', 'G..'], 10, 'F F R F F R F F'),
+  climb: lv(['#..G', '#.##', 'S.##'], 9, 'F L F F R F F'),
+  long: lv(['S......G'], 3, '7[ F ]', { loops: [5, 7] }),
+  stair: lv(STAIR, 6, '4[ F R F L ]', { loops: [3, 4] }),
+  ring: lv(RING, 6, '3[ F F F R ]', { loops: [2, 3] }),
+  ifr: lv(['S....', '####.', '####.', '####G'], 4, '8[ F ?R ]', { loops: [8], ifs: ['?R'] }),
+  ifl: lv(['###G', '###.', 'S...'], 4, '6[ F ?L ]', { loops: [6], ifs: ['?R', '?L'] }),
+  spiral: lv(SPIRAL, 4, '16[ F ?R ]', { loops: [4, 16], ifs: ['?R', '?L'] }),
+  spiral2: lv(SPIRAL2, 4, '16[ F ?L ]', { loops: [4, 16], ifs: ['?R', '?L'] }),
+  post1: lv(['S.*.*', '##.#.', 'G.*..'], 10, '4[ F ] R F F R 4[ F ]', { loops: [2, 4] }),
+  post2: lv(['*.S.*', '..#..', '..G..'], 14, 'F F R R 4[ F ] L F F L F F', { loops: [2, 4] }),
+  snake: lv(['S.*', '*..', '..G'], 12, 'F F R F R F F L F L F F'),
+  stair2: lv(STAIR2, 6, '4[ F L F R ]', { loops: [2, 4] }),
+  bug1: lv(['S..', '##.', '##G'], 6, 'F F R F F', { bug: 'F F L F F'.split(' ') }),
+  bug2: lv(['S......G'], 3, '7[ F ]', { loops: [5, 7], bug: '5[ F ]'.split(' ') }),
+  bug3: lv(STAIR, 6, '4[ F R F L ]', { loops: [4], bug: '4[ F L F R ]'.split(' ') }),
+  bug4: lv(SPIRAL, 4, '16[ F ?R ]', { loops: [16], ifs: ['?R', '?L'], bug: '16[ F ?L ]'.split(' ') }),
+  bug5: lv(RING, 6, '3[ F F F R ]', { loops: [3], bug: '3[ F F R ]'.split(' ') }),
+};
+
+const ORD = {
+  plant: { ask: 'Put the steps for growing a plant in order.', items: ['Dig a small hole', 'Drop in the seed', 'Cover it with soil', 'Water it every few days', 'Pick the flower'] },
+  tea: { ask: 'Put this toast algorithm in order.', items: ['Slice the bread', 'Put it in the toaster', 'Wait until it pops up', 'Spread the butter', 'Eat it'] },
+  game: { ask: 'Order the steps for making a game.', items: ['Have an idea', 'Write the code', 'Test it', 'Fix the bugs', 'Share it with friends'] },
+  ml: { ask: 'Order the steps for teaching a machine.', items: ['Choose the question', 'Collect examples', 'Train the model', 'Test with new examples', 'Use it, and keep checking'] },
+  planets: { ask: 'Order the planets, closest to the Sun first.', items: ['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn'] },
+  invent: { ask: 'Order these inventions, oldest first.', items: ['The wheel', 'Paper', 'The printing press', 'The telephone', 'The World Wide Web'], why: 'Wheel: over 5,000 years ago. Paper: about 2,000 years ago in China. Printing press: about 1440. Telephone: 1876. Web: 1989.' },
+  tech: { ask: 'Order this technology, oldest first.', items: ['Steam train', 'Telephone', 'Aeroplane', 'Moon landing', 'Smartphone with a touchscreen'], why: 'Steam train: 1804. Telephone: 1876. Aeroplane: 1903. Moon landing: 1969. Touchscreen phones took off from 2007.' },
+  size: { ask: 'Order these from smallest to largest.', items: ['An atom', 'A cell', 'An ant', 'A house', 'The Moon', 'The Sun'] },
+};
+const SORT = {
+  living: { ask: 'Is it living or not living?', bins: ['Living', 'Not living'], items: [['Mushroom', 0], ['River', 1], ['Oak tree', 0], ['Robot', 1], ['Snail', 0], ['Cloud', 1], ['Moss', 0], ['Candle flame', 1]] },
+  ai: { ask: 'Does it learn from data, or follow fixed rules?', bins: ['Learns from data', 'Fixed rules'], items: [['Face unlock', 0], ['Kitchen timer', 1], ['Song suggestions', 0], ['Pocket calculator', 1], ['Voice assistant', 0], ['Doorbell', 1], ['Spam filter that improves', 0], ['Traffic light on a timer', 1]] },
+  human: { ask: 'Who is better at this today?', bins: ['Human', 'Machine'], items: [['Caring about a sad friend', 0], ['Adding a million numbers fast', 1], ['Deciding what is fair', 0], ['Searching a billion pages', 1], ['Having real feelings', 0], ['Repeating a task without tiring', 1], ['Knowing why a joke hurts', 0], ['Remembering every digit exactly', 1]] },
+  states: { ask: 'At room temperature, is it a solid, liquid or gas?', bins: ['Solid', 'Liquid', 'Gas'], items: [['Ice cream cone wafer', 0], ['Milk', 1], ['Oxygen', 2], ['Coin', 0], ['Olive oil', 1], ['Helium', 2], ['Glass', 0], ['Vinegar', 1]] },
+  animals: { ask: 'Which group does it belong to?', bins: ['Mammal', 'Bird', 'Reptile'], items: [['Whale', 0], ['Penguin', 1], ['Crocodile', 2], ['Bat', 0], ['Ostrich', 1], ['Tortoise', 2], ['Kangaroo', 0], ['Snake', 2]] },
+  fact: { ask: 'True or false?', bins: ['True', 'False'], items: [['Sharks have no bones', 0], ['Humans use only 10% of the brain', 1], ['Honey can last for years', 0], ['Goldfish remember for just 3 seconds', 1], ['Bananas are berries to a botanist', 0], ['Lightning never strikes twice', 1], ['Venus spins backwards', 0], ['The Sun goes around the Earth', 1]] },
+  aican: { ask: 'Is this true about AI?', bins: ['True', 'False'], items: [['AI can make mistakes', 0], ['AI is always fair', 1], ['AI learns from examples', 0], ['AI has feelings like yours', 1], ['People should check AI answers', 0], ['Every robot uses AI', 1], ['AI can help doctors read scans', 0], ['AI knows everything', 1]] },
+};
+const PAIR = {
+  capital: [['France', 'Paris'], ['Japan', 'Tokyo'], ['Egypt', 'Cairo'], ['Brazil', 'Brasília'], ['Kenya', 'Nairobi'], ['Canada', 'Ottawa']],
+  words: [['Loop', 'Repeats steps'], ['Bug', 'A mistake'], ['Data', 'Information'], ['Robot', 'A machine that acts'], ['Input', 'What goes in'], ['Output', 'What comes out']],
+};
+
+const quiz = (from, n = 5) => ['quiz', { from, n }];
+const m = (name, skill, d, goal, ...stages) => ({ name, skill, d, goal, stages });
+const CHAPTERS = [
+  { id: 'island', name: 'Logic Island', crystal: 'Logic Crystal', guardian: 'The Mind Guardian',
+    intro: [['byte', 'Hi! I am BYTE. You must be the new Digital Explorer!'], ['byte', 'Five Knowledge Crystals keep our universe running. Someone has scrambled them.'], ['glitch', 'Heh. Logic is boring. I m-m-mixed it all up.'], ['byte', 'That was GLITCH. Come on, the first signal is coming from the beach!']],
+    outro: [['guardian', 'My mind is clear again. Thank you, Explorer.'], ['byte', 'The Logic Crystal is glowing! Next stop: Code City.']],
+    clue: 'Psst. I saw something sparkle on this map. Look closely at the scenery.',
+    missions: [
+      m('The First Signal', 'logic', 1, 'Find the next number in each signal.', ['seq', { n: 4 }]),
+      m('Pattern Detective', 'logic', 1, 'Work out which tile completes the grid.', ['matrix', { n: 3 }]),
+      m('Memory Rush', 'memory', 1, 'Turn over the cards and match the pairs.', ['memory', { pairs: 6 }]),
+      m('The Missing Piece', 'logic', 1, 'Finish the picture so both halves mirror each other.', ['mirror', { n: 2 }]),
+      m('Number Master', 'logic', 2, 'Pick cards that add up to the target.', ['target', { n: 3 }]),
+      m('Maze Runner', 'logic', 2, 'Grab the key, then find the exit.', ['maze', { w: 7, h: 7 }]),
+      m('Odd One Out', 'logic', 2, 'Five belong together. Find the one that does not.', ['odd', { n: 4 }]),
+      m('Hidden Clues', 'logic', 2, 'Use the clues to find who hid the crystal shard.', ['detective', { n: 2 }]),
+      m('Logic Chain', 'logic', 2, 'Use every clue to put the robots in order.', ['order', { chain: 1 }], ['order', { chain: 1 }]),
+      m('The Mind Guardian', 'logic', 2, 'Clear four rounds to free the guardian.', ['seq', { n: 2 }], ['matrix', { n: 2 }], ['simon', { from: 3, to: 5 }], ['detective', { n: 1 }]),
+    ],
+    secret: m('The Sunken Temple', 'memory', 3, 'Repeat the song of the temple stones.', ['simon', { from: 3, to: 6 }], ['mirror', { n: 1 }]) },
+
+  { id: 'city', name: 'Code City', crystal: 'Code Crystal', guardian: 'The Corrupted Programmer',
+    intro: [['byte', 'Welcome to Code City! Everything here runs on programs.'], ['byte', 'Well, it did. Now the delivery robots drive in circles.'], ['glitch', 'I c-changed one tiny line. Oops.'], ['byte', 'One tiny line can do that? Then we can fix it. You write the program, I will follow it.']],
+    outro: [['guardian', 'My code compiles. I feel like myself again!'], ['byte', 'Two crystals! The AI Laboratory is calling us. It is, um, calling by itself.']],
+    clue: 'One window in this city is the wrong colour. Strange.',
+    missions: [
+      m('First Command', 'coding', 1, 'Give BYTE commands to reach the flag.', ['robot', R.walk], ['robot', R.corner]),
+      m('Code Builder', 'coding', 1, 'Build longer programs and collect the gems.', ['robot', R.up], ['robot', R.gem], ['robot', R.climb]),
+      m('Bug Hunter', 'coding', 2, 'Each program has one bug. Find it and fix it.', ['robot', R.bug1], ['robot', R.bug2]),
+      m('Loop Runner', 'coding', 2, 'Use Repeat to do more with fewer blocks.', ['robot', R.long], ['robot', R.stair]),
+      m('If or Else', 'coding', 2, 'Teach BYTE to decide at each wall.', ['robot', R.ifr], ['robot', R.ifl]),
+      m('Algorithm Factory', 'coding', 2, 'Put every step in the right order.', ['order', ORD.tea], ['order', ORD.plant], ['order', ORD.game]),
+      m('Robot Delivery', 'coding', 3, 'Collect every parcel with a short program.', ['robot', R.post1], ['robot', R.post2]),
+      m('Debug Master', 'coding', 3, 'Repair three broken programs.', ['robot', R.bug3], ['robot', R.bug4], ['robot', R.bug5]),
+      m('Code Challenge', 'coding', 3, 'Use everything you know about code.', quiz('code', 4), ['robot', R.ring], ['robot', R.snake]),
+      m('The Corrupted Programmer', 'coding', 3, 'Beat four rounds of broken code.', ['robot', R.bug5], quiz('code', 3), ['robot', R.stair2], ['robot', R.spiral]),
+    ],
+    secret: m('The Old Arcade', 'coding', 3, 'An old machine still works. Match the words, then beat its program.', ['memory', { set: 'words' }], ['robot', R.spiral2]) },
+
+  { id: 'lab', name: 'AI Laboratory', crystal: 'AI Crystal', guardian: 'The Unknown Intelligence',
+    intro: [['byte', 'This is where machines learn. I went to school here!'], ['byte', 'Machines learn from examples. Good examples in, good answers out.'], ['glitch', 'And what if the examples are b-b-bad?'], ['byte', 'Hmm. GLITCH sounded almost sad just now. Did you hear that?']],
+    outro: [['guardian', 'I was sure of wrong answers. You showed me how to check.'], ['byte', 'Three crystals. And I found an old file here: "BYTE version 0". Odd. I am version 1.']],
+    clue: 'Something golden is floating around this lab. Is that a key?',
+    missions: [
+      m('Meet Artificial Intelligence', 'ai', 1, 'Find out what AI is, and what it is not.', quiz('ai', 5)),
+      m('Train My Robot', 'ai', 2, 'Pick good examples so BYTE learns two kinds of creature.', ['train', { mode: 'pick' }]),
+      m('Pattern Trainer', 'ai', 2, 'Sort what learns from what follows fixed rules.', ['sort', SORT.ai], ['order', ORD.ml]),
+      m('AI Detective', 'ai', 3, 'Use clues to make a prediction.', ['detective', { n: 2 }]),
+      m('Machine Learning', 'ai', 3, 'Train BYTE twice, on new creatures each time.', ['train', { mode: 'pick' }], ['train', { mode: 'pick' }]),
+      m('Fact or AI?', 'ai', 2, 'Learn to spot and check AI mistakes.', quiz('aifact', 6)),
+      m('Data Detective', 'ai', 3, 'Someone mislabelled the data. Find the bad examples.', ['train', { mode: 'clean' }], quiz('aidata', 3)),
+      m('AI Vision', 'ai', 3, 'See how a computer reads a picture, then fool it.', ['pixels', { mode: 'draw' }], ['pixels', { mode: 'fool' }]),
+      m('Human or Machine?', 'ai', 2, 'Who does it better?', ['sort', SORT.human], ['sort', SORT.aican]),
+      m('The Unknown Intelligence', 'ai', 3, 'Four rounds against a mind that is always sure.', quiz('aifact', 3), ['train', { mode: 'clean' }], quiz('aidata', 3), ['pixels', { mode: 'fool' }]),
+    ],
+    secret: m('Version Zero', 'ai', 4, 'Open the locked file about BYTE version 0.', ['simon', { from: 4, to: 6 }], ['train', { mode: 'clean' }]) },
+
+  { id: 'galaxy', name: 'Knowledge Galaxy', crystal: 'Knowledge Crystal', guardian: 'The Cosmic Scholar',
+    intro: [['byte', 'Wow. Every star here is something somebody learned.'], ['glitch', 'Nobody ever t-taught me any of it.'], ['byte', 'GLITCH? Wait! ...Gone again.'], ['byte', 'Let us light the stars back up. I will bring snacks. I cannot eat them, but still.']],
+    outro: [['guardian', 'To say "I do not know yet" is where knowledge starts.'], ['byte', 'Four crystals! One left, in the Genius Arena. GLITCH is waiting there.']],
+    clue: 'One of these stars is not a star at all.',
+    missions: [
+      m('Science Explorer', 'knowledge', 2, 'Test your science and sort some matter.', ['sort', SORT.states], quiz('science', 4)),
+      m('World Explorer', 'knowledge', 2, 'Match countries with capitals, then travel the world.', ['memory', { set: 'capital' }], quiz('world', 4)),
+      m('Space Discovery', 'knowledge', 2, 'Put the planets back in place.', ['order', ORD.planets], quiz('space', 4)),
+      m('Invention Quest', 'knowledge', 3, 'Which idea came first?', ['order', ORD.invent], quiz('invent', 4)),
+      m('Animal Kingdom', 'knowledge', 2, 'Sort the animals and learn their secrets.', ['sort', SORT.animals], quiz('animal', 4)),
+      m('Math Galaxy', 'logic', 3, 'Use numbers to steer between the stars.', ['target', { n: 3 }], ['seq', { n: 3 }]),
+      m('Technology Timeline', 'knowledge', 3, 'Put the machines back in their own time.', ['order', ORD.tech], quiz('invent', 3)),
+      m('Nature Detective', 'knowledge', 3, 'Sort the living from the not living, then solve nature\'s cases.', ['sort', SORT.living], quiz('nature', 4)),
+      m('Knowledge Master', 'knowledge', 3, 'A bit of everything.', ['sort', SORT.fact], ['order', ORD.size], quiz('science world space', 3)),
+      m('The Cosmic Scholar', 'knowledge', 3, 'Four rounds of cosmic questions.', quiz('space science', 3), ['order', ORD.invent], quiz('animal nature', 3), ['sort', SORT.fact]),
+    ],
+    secret: m('The Forgotten Star', 'knowledge', 4, 'Relight a star nobody remembers.', ['maze', { w: 9, h: 9 }], quiz('nature world animal', 4)) },
+
+  { id: 'arena', name: 'Genius Arena', crystal: 'Genius Crystal', guardian: 'GLITCH',
+    intro: [['byte', 'The Genius Arena. Everything you learned, all in one place.'], ['glitch', 'You c-came. Nobody ever comes this far.'], ['byte', 'GLITCH, why are you doing this?'], ['glitch', 'W-win, and I will tell you.']],
+    outro: [['glitch', 'I was BYTE version 0. They trained me on broken data and left me here.'], ['glitch', 'Everybody said I was wrong. Nobody showed me what was right.'], ['byte', 'You are not bad, GLITCH. You just had bad examples.'], ['byte', 'Explorer, you have taught everyone from a beach to a galaxy. One more student?'], ['glitch', 'Lesson one... I do not know it yet. But I c-can learn. I can learn!'], ['byte', 'All five crystals are shining. The Digital Universe is safe, thanks to you.']],
+    clue: 'All the banners here are gold. Except one.',
+    missions: [
+      m('The Ultimate Pattern', 'logic', 4, 'The hardest pictures in the universe.', ['matrix', { n: 3 }], ['odd', { n: 3 }]),
+      m('Code Under Pressure', 'coding', 4, 'Very few blocks. Very long paths.', ['robot', R.ring], ['robot', R.spiral2]),
+      m('AI Champion', 'ai', 4, 'Clean the data, train the robot, trust nothing.', ['train', { mode: 'clean' }], quiz('ai aifact aidata', 4)),
+      m('Memory Legend', 'memory', 4, 'Long songs and many cards.', ['simon', { from: 4, to: 7 }], ['memory', { pairs: 8 }]),
+      m('The Logic Labyrinth', 'logic', 4, 'A big maze with a riddle at the end.', ['maze', { w: 10, h: 10 }], ['order', { chain: 1 }]),
+      m('The Knowledge Storm', 'knowledge', 4, 'Questions from every star.', quiz('science world space invent animal nature', 8)),
+      m('The Mixed Challenge', 'logic', 4, 'A new game every round.', ['target', { n: 2 }], ['robot', R.stair2], ['mirror', { n: 1 }], ['sort', SORT.fact]),
+      m('The Final Preparation', 'memory', 4, 'Warm up every part of your brain.', ['seq', { n: 3 }], ['simon', { from: 4, to: 6 }], quiz('code ai', 4)),
+      m('The Glitch Revealed', 'logic', 4, 'Six robots, one secret. Which one is GLITCH?', ['detective', { n: 3 }], ['robot', R.bug4]),
+      m('GLITCH', 'logic', 4, 'The last battle. Five rounds, one from each world.', ['matrix', { n: 2 }], ['robot', R.spiral], ['train', { mode: 'clean' }], quiz('science space nature', 3), ['simon', { from: 4, to: 6 }]),
+    ],
+    secret: m('The Makers\' Room', 'logic', 5, 'The room where all of this was built.', ['matrix', { n: 2 }], ['target', { n: 2 }], ['robot', R.snake]) },
+];
+
+const SKILLS = { logic: 'Logic', coding: 'Coding', ai: 'AI', memory: 'Memory', knowledge: 'Knowledge' };
+const HATS = [['none', 'No hat', 1], ['cap', 'Cap', 2], ['phones', 'Headphones', 3], ['explorer', 'Explorer hat', 5], ['wizard', 'Wizard hat', 7], ['halo', 'Halo', 9], ['crown', 'Crown', 11]];
+const COLORS = [['blue', 'Sky', 1], ['orange', 'Tangerine', 2], ['pink', 'Bubblegum', 4], ['green', 'Mint', 6], ['violet', 'Violet', 8], ['gold', 'Gold', 10]];
+
+// Each badge reads the save. `st` is the summary from App.stats().
+const BADGES = [
+  ['First steps', 'Finish a mission', st => st.done >= 1], ['On a roll', 'Finish 5 missions', st => st.done >= 5],
+  ['Explorer', 'Finish 15 missions', st => st.done >= 15], ['Trailblazer', 'Finish 30 missions', st => st.done >= 30],
+  ['Universe saver', 'Finish all 50 main missions', st => st.main >= 50], ['Perfect', 'Earn 3 stars on a mission', st => st.perfect >= 1],
+  ['Sharp mind', 'Earn 3 stars on 10 missions', st => st.perfect >= 10], ['Star collector', 'Earn 50 stars', st => st.stars >= 50],
+  ['Galaxy of stars', 'Earn 120 stars', st => st.stars >= 120], ['Island hero', 'Free the Mind Guardian', st => st.boss[0]],
+  ['Bug squasher', 'Free the Corrupted Programmer', st => st.boss[1]], ['AI tamer', 'Free the Unknown Intelligence', st => st.boss[2]],
+  ['Star scholar', 'Free the Cosmic Scholar', st => st.boss[3]], ['A new friend', 'Help GLITCH', st => st.boss[4]],
+  ['Secret finder', 'Finish a hidden mission', st => st.secret >= 1], ['No stone unturned', 'Finish all 5 hidden missions', st => st.secret >= 5],
+  ['Daily thinker', 'Finish a daily challenge', st => st.daily >= 1], ['Curious mind', 'Finish 7 daily challenges', st => st.daily >= 7],
+  ['Try again', 'Beat your own score on a replay', st => st.improved >= 1], ['All-rounder', 'Answer 10 right in every skill', st => st.allround],
+];
+if (typeof module !== 'undefined') module.exports = { Q, R, ORD, SORT, PAIR, CHAPTERS, BADGES, HATS, COLORS, SKILLS };
