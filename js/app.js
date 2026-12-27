@@ -191,6 +191,6 @@ const App = (() => {
   let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => root.classList.contains('map') && map(), 200); });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches && !read('iqquest')) S.set.calm = true;
   applySet(); home();
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !params.has('bot')) navigator.serviceWorker.register('sw.js').catch(() => {});
+  try { if (location.protocol.startsWith('http') && !params.has('bot')) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch { /* blocked here: the game still works online */ }
   return { auto: () => auto && auto(), state: () => S, stats };
 })();
